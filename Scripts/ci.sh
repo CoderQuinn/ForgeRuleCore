@@ -43,6 +43,15 @@ swift test \
     -Xswiftc -warnings-as-errors
 echo
 
+echo "== Repository-root package tests and resources =="
+swift package --package-path "${repository_root}" reset
+swift test --package-path "${repository_root}"
+echo
+
+echo "== Clean Git URL consumer =="
+"${script_directory}/check-package-consumer.sh"
+echo
+
 echo "== Generic iOS 15 arm64 build =="
 readonly ios_sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
 swift build \

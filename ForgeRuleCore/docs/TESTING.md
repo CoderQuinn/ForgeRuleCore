@@ -2,7 +2,7 @@
 
 > **Status**: binding for contributors and CI
 > **Last updated**: 2026-08-30
-> **Package root**: `ForgeRuleCore/` (SPM lives here, not repo root)
+> **Package entry points**: repository root and the existing `ForgeRuleCore/` directory share one manifest, sources, tests, resources, and dependency lockfile.
 
 This document defines how unit and contract-regression tests are organized, what CI enforces, and what a PR that touches matching semantics must include.
 
@@ -79,6 +79,9 @@ Material contract changes must update [ARCHITECTURE.md](./ARCHITECTURE.md) in th
 # Fast Debug build/test entrypoint
 ./Scripts/run-tests.sh
 
+# Clean Git URL consumer of the committed HEAD (commit package changes first)
+./Scripts/check-package-consumer.sh
+
 # Governance gate only (no compile)
 ./Scripts/check-test-governance.sh
 
@@ -94,7 +97,7 @@ CI workflows (repo root `.github/workflows/`):
 
 | Workflow | File | What it runs |
 |----------|------|----------------|
-| **CI / Tests** | `ci.yml` | `./Scripts/ci.sh`: governance, clean Debug/Release and strict-concurrency tests, generic iOS build, and production coverage |
+| **CI / Tests** | `ci.yml` | `./Scripts/ci.sh`: governance, clean Debug/Release and strict-concurrency tests, the same tests/resources through the root entry, a clean Git URL consumer, generic iOS build, and production coverage |
 
 The workflow grants only `contents: read`, pins every external action to a full
 commit SHA, and avoids a duplicate test workflow. The scripts use standard

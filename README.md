@@ -17,7 +17,7 @@ Swift package: shared **rule kernel** for routing and DNS (`RuleCore`, `GeoSiteD
 - **Product:** `ForgeRuleCore`
 - **Import:** `import ForgeRuleCore`
 - **Assembly:** `ForgeRuleCoreBundle.makeRuleCore` / `makeFlowClassifier`
-- **Package path:** `ForgeRuleCore/` (run `swift test` from that directory, or `./Scripts/run-tests.sh` from repo root)
+- **Package entry:** repository root for SwiftPM Git URL and local dependencies. The existing `ForgeRuleCore/` package entry remains supported; both share one manifest, source tree, tests, and resources.
 
 ## Xray-style config (narrow subset)
 
@@ -51,13 +51,17 @@ field-rule prefixes are case-insensitive; unsupported `regexp:` remains rejected
 ./Scripts/ci.sh
 ./Scripts/check-test-governance.sh
 ./Scripts/run-tests.sh
+./Scripts/check-package-consumer.sh
 ./Scripts/coverage.sh
 ```
 
 `./Scripts/ci.sh` is the canonical local and GitHub Actions gate. It runs the
 86-test governance floor, clean Debug and Release builds/tests, strict Swift
 concurrency diagnostics as errors, a generic iOS 15 arm64 build, and
-first-party production coverage. The coverage gate is 95.00% (current baseline:
+first-party production coverage. It also runs the same tests and fixtures from
+the repository-root package entry, then builds and runs a fresh Git URL consumer
+at the checked-out commit. `check-package-consumer.sh` uses committed files only;
+commit package changes before running it locally. The coverage gate is 95.00% (current baseline:
 854/886 lines, 96.39%); vendored `libmaxminddb` and tests are excluded, while
 the package's own Swift sources and `GeoMMDBBridge.c` remain in scope. The
 resolved ForgeBase baseline is 0.3.0, which supplies the reviewed Swift 6
